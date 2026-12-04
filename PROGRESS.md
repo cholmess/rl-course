@@ -1,5 +1,15 @@
 # Progress log
 
+## AI Engineer track (main, since 2026-12-04)
+
+| Module | Started | Quiz | Build | Write-up | Total | Grade | Notes |
+|---|---|---|---|---|---|---|---|
+| A0 Setup and diagnostic | – | – | – | – | – | – | M0 setup and weak spots carry over |
+
+Interview gym: 0 problems solved.
+
+## RL course (paused after M0)
+
 | Module | Started | Quiz | Experiment | Write-up | Total | Grade | Notes |
 |---|---|---|---|---|---|---|---|
 | M0 Setup and diagnostic | 2026-11-22 | 30/40 (review set 6/8) | 40/40 | 19/20 | 89 | A− | Closed 2026-11-24. Advance to M1. Write-up: strong, verified all numbers; Q5 generic |
