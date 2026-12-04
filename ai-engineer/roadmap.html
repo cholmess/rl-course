@@ -1,0 +1,297 @@
+<title>AI Engineer Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a phase timeline down the page, modules as rows inside each phase. */
+:root {
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --fg: #16232b;
+  --muted: #5a6b75;
+  --line: #d9e1e5;
+  --accent: #c2570c;
+  --accent-soft: #fbe9db;
+  --teal: #136f6b;
+  --teal-soft: #dcefed;
+  --s1: #136f6b; --s2: #c2570c; --s3: #4a5bd0; --s4: #a3336f;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f171c; --surface: #16222a; --fg: #e4ecef; --muted: #93a6b0; --line: #2a3a44;
+    --accent: #f08a3e; --accent-soft: #3a2414; --teal: #5cc3bc; --teal-soft: #13302f;
+    --s1: #5cc3bc; --s2: #f08a3e; --s3: #8f9dff; --s4: #e37bb1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f171c; --surface: #16222a; --fg: #e4ecef; --muted: #93a6b0; --line: #2a3a44;
+  --accent: #f08a3e; --accent-soft: #3a2414; --teal: #5cc3bc; --teal-soft: #13302f;
+  --s1: #5cc3bc; --s2: #f08a3e; --s3: #8f9dff; --s4: #e37bb1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); }
+
+header { display: flex; flex-direction: column; gap: 16px; }
+.bellman {
+  font-family: var(--mono); font-size: 14px; color: var(--teal); background: var(--teal-soft);
+  padding: 10px 14px; border-radius: 6px; overflow-x: auto; white-space: nowrap; max-width: 100%;
+}
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Module loop */
+.loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.loop div { border-top: 3px solid var(--teal); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.loop div::before { counter-increment: step; content: "Step " counter(step); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.loop strong { font-family: var(--display); font-size: 1rem; }
+.loop span { font-size: 14px; color: var(--muted); }
+@media (max-width: 640px) { .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Timeline bar */
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; }
+.bar i { display: block; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.bar-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+/* Phases */
+.phase { display: flex; flex-direction: column; gap: 14px; }
+.phase-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.phase-head .weeks { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-left: 10px; vertical-align: 3px; }
+.pill.next { background: var(--accent-soft); color: var(--accent); }
+.pill.planned { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.mods { display: flex; flex-direction: column; }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px;
+  align-items: baseline; padding: 12px 4px;
+}
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+summary:hover h3 { color: var(--accent); }
+summary .id { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+summary .wk { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+summary .tag { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+summary h3::after { content: " +"; color: var(--muted); font-weight: 500; }
+details[open] summary h3::after { content: " −"; }
+.body { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 0 4px 16px; }
+.body dl { grid-column: 2; margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 14px; font-size: 14px; }
+.body dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 2px; }
+.body dd { margin: 0; }
+@media (max-width: 560px) {
+  summary { grid-template-columns: 40px minmax(0, 1fr); }
+  summary .wk { grid-column: 2; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .body dl { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .body dd { margin-bottom: 8px; }
+}
+
+/* Rubric */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td.g { font-family: var(--display); font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+td.s { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+tr.bar-line td { background: var(--accent-soft); }
+tr.bar-line td.g { color: var(--accent); }
+.weights { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+.weights b { color: var(--fg); font-family: var(--mono); font-weight: 500; }
+
+/* Two column notes */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.cols > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.open { border: 1px solid var(--accent); border-radius: 8px; padding: 16px 18px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+.open h2 { font-size: 1.15rem; color: var(--accent); }
+section { display: flex; flex-direction: column; gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { summary h3 { transition: color .15s; } }
+
+
+.who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.who div { border-top: 3px solid var(--accent); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; }
+.who strong { font-family: var(--display); font-size: 1rem; }
+.who span { color: var(--muted); }
+.who a { color: var(--accent); }
+@media (max-width: 720px) { .who { grid-template-columns: minmax(0, 1fr); } }
+.proj { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.rl { background: var(--accent-soft); color: var(--accent); }
+a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Personal curriculum · Draft v1 · Dec 2026</span>
+  <h1>From LLM user to applied AI engineer</h1>
+  <p>A 26-week plan to get hired on the applied and product side of a frontier lab or big tech company: build, evaluate and ship systems on foundation models, then post-train your own small model with SFT, DPO and GRPO. Same rules as the RL course: every module is graded, and you move on at A−.</p>
+  <div class="bellman" aria-label="The rule of the course">ship it → measure it with an eval → explain the number   ← every module ends this way</div>
+  <div class="facts">
+    <span><b>26</b> weeks</span>
+    <span><b>15 h</b> per week</span>
+    <span><b>16</b> graded modules</span>
+    <span><b>4</b> portfolio projects</span>
+    <span><b>A−</b> to advance</span>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">What the jobs ask for (checked Dec 2026)</span>
+  <div class="who">
+    <div><strong>Anthropic · Applied AI Engineer</strong><span>Production LLM experience: prompting, agents, evaluation frameworks, transcript analysis, MCP, deployment at scale. Strong Python or TypeScript. Builds pilots and eval suites with customers.</span><a href="https://job-boards.greenhouse.io/anthropic/jobs/5057647008">Posting</a></div>
+    <div><strong>Google · SWE, AI/ML GenAI</strong><span>Python or C++, testing and launching software, design, ML infrastructure (deploy, evaluate, optimize, debug), GenAI techniques, data structures and algorithms. In-person interviews.</span><a href="https://www.google.com/about/careers/applications/jobs/results/103043843149963974-senior-software-engineer-aiml-genai-google-workspace">Posting</a></div>
+    <div><strong>1,000+ AI engineer postings</strong><span>≈70% are LLM-system roles; 96% production-focused. Top skills: RAG, prompting, LLM integration, agents, then fine-tuning. Baseline: cloud, Docker, CI/CD.</span><a href="https://alexeyondata.substack.com/p/what-1000-job-descriptions-reveal">Analysis</a></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Your 15 hours</span>
+  <div class="loop">
+    <div><strong>Module · 9 h</strong><span>Read, quiz with a debrief on every miss, build, write-up with numbers.</span></div>
+    <div><strong>Interview gym · 3 h</strong><span>Algorithms by pattern (NeetCode 150) to week 14, then practical coding, then timed mocks.</span></div>
+    <div><strong>Ship in public · 2 h</strong><span>README, demo, a short post about what you built and what you measured.</span></div>
+    <div><strong>Review · 1 h</strong><span>Your book chapter and your open weak spots.</span></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Timeline</span>
+  <div>
+    <div class="bar" role="img" aria-label="Weeks 1 to 4 engineering base, 5 to 12 LLM systems, 13 to 17 production, 18 to 22 post-training, 23 to 26 get hired">
+      <i style="flex:4;background:var(--s1)"></i>
+      <i style="flex:8;background:var(--s2)"></i>
+      <i style="flex:5;background:var(--s3)"></i>
+      <i style="flex:5;background:var(--s4)"></i>
+      <i style="flex:4;background:var(--fg)"></i>
+    </div>
+    <div class="bar-legend">
+      <span style="--c:var(--s1)">Base · wk 1–4</span>
+      <span style="--c:var(--s2)">LLM systems · wk 5–12</span>
+      <span style="--c:var(--s3)">Production · wk 13–17</span>
+      <span style="--c:var(--s4)">Post-training · wk 18–22</span>
+      <span style="--c:var(--fg)">Get hired · wk 23–26</span>
+    </div>
+  </div>
+</section>
+
+<section class="phase">
+<div class="phase-head"><h2>1 · Engineering base <span class="pill next">Next</span></h2><span class="weeks">Weeks 1–4 · your Mac</span></div>
+<p style="color:var(--muted)">Python that would pass a code review at a top company, and the LLM API mechanics every later module builds on.</p>
+<div class="mods">
+<details><summary><span class="id">A0</span><div><h3>Setup and diagnostic</h3><span class="tag">Calibrate where you start</span></div><span class="wk">wk 1</span></summary>
+<div class="body"><dl><dt>Diagnostic</dt><dd>Python, git, HTTP and REST, SQL, data structures and algorithms, LLM basics. Decides which refreshers come first. Your RL M0 results carry over.</dd><dt>Build</dt><dd>A CLI that calls Claude with streaming and logs tokens, latency and cost for every call.</dd></dl></div></details>
+<details><summary><span class="id">A1</span><div><h3>Production Python</h3><span class="tag">Typed, tested, containerized</span></div><span class="wk">wk 2–3</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>FastAPI and Pydantic docs; pytest docs on fixtures and mocking; Docker getting-started.</dd><dt>Build</dt><dd>A typed FastAPI service around an LLM call: async, retries with backoff, timeouts, pytest with mocked LLM calls, Docker image, GitHub Actions CI.</dd></dl></div></details>
+<details><summary><span class="id">A2</span><div><h3>LLMs for engineers</h3><span class="tag">Tokens, sampling, structured output, caching</span></div><span class="wk">wk 4</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Model provider docs on tool use, structured outputs, prompt caching and batching; Chip Huyen, <em>AI Engineering</em> ch. 2.</dd><dt>Experiment</dt><dd>One task on three model sizes: plot the quality / cost / latency trade-off. Then measure how temperature changes output variance.</dd></dl></div></details>
+</div>
+</section>
+<section class="phase">
+<div class="phase-head"><h2>2 · Build LLM systems <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 5–12 · the core of the job</span></div>
+<p style="color:var(--muted)">What about 70% of AI engineer postings describe: RAG, agents, tool use and evaluation. Evals come first, so every later change is measured.</p>
+<div class="mods">
+<details><summary><span class="id">A3</span><div><h3>Prompting and evals from day one</h3><span class="tag">If you can't measure it, you can't improve it</span></div><span class="wk">wk 5–6</span></summary>
+<div class="body"><dl><dt>Read</dt><dd><em>AI Engineering</em> ch. 3–5; Hamel Husain and Shreya Shankar on evals and error analysis.</dd><dt>Experiment</dt><dd>Label 100 examples for an extraction task. Iterate prompts against that eval with confidence intervals on accuracy (your Bernoulli-variance weak spot, now useful). Calibrate an LLM judge against your labels with Cohen's κ.</dd></dl></div></details>
+<details><summary><span class="id">A4</span><div><h3>RAG and retrieval<span class="proj">P1</span></h3><span class="tag">Hybrid search, reranking, retrieval evals</span></div><span class="wk">wk 7–8</span></summary>
+<div class="body"><dl><dt>Read</dt><dd><em>AI Engineering</em> ch. 6; contextual retrieval and reranking write-ups.</dd><dt>Project</dt><dd><b>P1</b>: question answering over a real public corpus. pgvector, BM25 + dense hybrid, reranker, citations. Recall@k, MRR and faithfulness evals. Ablate chunk size, hybrid vs dense, reranker on and off.</dd></dl></div></details>
+<details><summary><span class="id">A5</span><div><h3>Tool use, agents and MCP<span class="proj">P2</span></h3><span class="tag">The agent loop from scratch, then your own MCP server</span></div><span class="wk">wk 9–10</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Anthropic, “Building effective agents”; the MCP specification; tool-use docs.</dd><dt>Project</dt><dd><b>P2</b>: an agent that does a real multi-step task through an MCP server you write. Loop by hand first, SDK second. Break-it experiment: rewrite the tool descriptions badly and measure the drop.</dd></dl></div></details>
+<details><summary><span class="id">A6</span><div><h3>Agent evals and transcript analysis<span class="proj">P2</span></h3><span class="tag">Find out why it fails, fix it, prove it</span></div><span class="wk">wk 11–12</span></summary>
+<div class="body"><dl><dt>Experiment</dt><dd>50-task eval set for P2: success rate, tool-call accuracy, turns and cost per task. Read transcripts, build a failure taxonomy, fix the top two failure modes, show before and after with confidence intervals. The suite runs in CI.</dd></dl></div></details>
+</div>
+</section>
+<section class="phase">
+<div class="phase-head"><h2>3 · Production <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 13–17 · cloud</span></div>
+<p style="color:var(--muted)">Deployment at scale is in every applied posting. This is where your projects stop being notebooks.</p>
+<div class="mods">
+<details><summary><span class="id">A7</span><div><h3>Deploy, observe, optimize<span class="proj">P1</span></h3><span class="tag">Latency, cost and reliability you can show on a dashboard</span></div><span class="wk">wk 13–14</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Chip Huyen, <em>Designing Machine Learning Systems</em> (deployment and monitoring chapters); OpenTelemetry basics.</dd><dt>Experiment</dt><dd>Deploy P1 (Cloud Run or AWS) with Postgres and secrets done right. Tracing, cost and latency dashboard, rate limits and fallbacks. Load test, then cut p95 latency and $/1k requests with streaming, prompt caching and routing to a smaller model.</dd></dl></div></details>
+<details><summary><span class="id">A8</span><div><h3>Safety, security and reliability<span class="proj">P2</span></h3><span class="tag">Prompt injection, tool permissions, red-teaming</span></div><span class="wk">wk 15</span></summary>
+<div class="body"><dl><dt>Experiment</dt><dd>Red-team P2 with 30+ attacks: direct and indirect prompt injection, data exfiltration through tools, unsafe actions. Attack success rate before and after defenses, and what the defenses cost in false positives.</dd></dl></div></details>
+<details><summary><span class="id">A9</span><div><h3>Flagship sprint<span class="proj">Flagship</span></h3><span class="tag">One product you'd show a hiring manager</span></div><span class="wk">wk 16–17</span></summary>
+<div class="body"><dl><dt>Build</dt><dd>Ideally a real problem from your job. Deployed URL, evals in CI, observability dashboard, a README readable in 5 minutes, a 2-minute demo video and a one-page design doc. Graded like a code review at a top company.</dd></dl></div></details>
+</div>
+</section>
+<section class="phase">
+<div class="phase-head"><h2>4 · Models and post-training <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 18–22 · Colab, Kaggle, rented GPU</span></div>
+<p style="color:var(--muted)">Where RLHF, DPO and GRPO live now. Few applicants can say they post-trained and served their own model; this phase is what makes you stand out.</p>
+<div class="mods">
+<details><summary><span class="id">A10</span><div><h3>PyTorch and transformers for engineers</h3><span class="tag">Training loops done right, a tiny GPT</span></div><span class="wk">wk 18</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Andrej Karpathy, <em>Neural Networks: Zero to Hero</em> (the GPT lecture).</dd><dt>Experiment</dt><dd>Train a tiny GPT on your Mac (MPS). Overfit one batch first, read the loss curves. Fixes your M0 weak spot on <code>zero_grad</code> / <code>backward</code> / <code>step</code>.</dd></dl></div></details>
+<details><summary><span class="id">A11</span><div><h3>Fine-tuning: SFT and LoRA<span class="proj">P3</span></h3><span class="tag">When to fine-tune, and how to tell if it helped</span></div><span class="wk">wk 19</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Hugging Face TRL and PEFT docs; <em>AI Engineering</em> ch. 7.</dd><dt>Experiment</dt><dd>LoRA SFT of a ≈0.5–1.5B open model on your A3 task. Compare with prompting a frontier model on the same eval: quality, latency, cost.</dd></dl></div></details>
+<details><summary><span class="id">A12</span><div><h3>Preference tuning: RLHF, DPO, GRPO<span class="proj rl">P3</span></h3><span class="tag">The RL you need, applied to language models</span></div><span class="wk">wk 20–21</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>InstructGPT (Ouyang et al. 2022), DPO (Rafailov et al. 2023), DeepSeekMath / GRPO (Shao et al. 2024). Policy gradient with a baseline, Bradley–Terry reward models, the KL penalty, reward hacking.</dd><dt>Project</dt><dd><b>P3</b>: DPO on your A11 model with preference pairs judged by your A3 judge. Win rate vs SFT, β ablation, check for length bias. Stretch: GRPO with a verifiable reward (math answers or valid JSON). Publish the model and a model card on Hugging Face.</dd></dl></div></details>
+<details><summary><span class="id">A13</span><div><h3>Inference and serving<span class="proj">P3</span></h3><span class="tag">vLLM, batching, quantization, self-host vs API</span></div><span class="wk">wk 22</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>vLLM / PagedAttention (Kwon et al. 2023).</dd><dt>Experiment</dt><dd>Serve P3 with vLLM on a rented GPU for a few hours. Tokens/s and p95 latency vs batch size and quantization. Cost per 1M tokens self-hosted vs API.</dd></dl></div></details>
+</div>
+</section>
+<section class="phase">
+<div class="phase-head"><h2>5 · Get hired <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 23–26</span></div>
+<p style="color:var(--muted)">Turn the work into offers: system design, a polished portfolio and rehearsed interviews.</p>
+<div class="mods">
+<details><summary><span class="id">A14</span><div><h3>AI system design</h3><span class="tag">Classic design plus LLM systems</span></div><span class="wk">wk 23–24</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Kleppmann, <em>Designing Data-Intensive Applications</em> (selected chapters); Alex Xu, <em>System Design Interview</em>.</dd><dt>Practice</dt><dd>Six written designs graded (a support agent, enterprise RAG over 10M docs, an eval platform, an LLM gateway, and two classic ones), plus two mock interviews with Claude.</dd></dl></div></details>
+<details><summary><span class="id">A15</span><div><h3>Portfolio and interview loop<span class="proj">Flagship</span></h3><span class="tag">Applications that get answers</span></div><span class="wk">wk 25–26</span></summary>
+<div class="body"><dl><dt>Practice</dt><dd>Polish the flagship, two posts with real numbers, resume, STAR stories, “why this company”. Timed mock coding, and a mock applied-AI case: a customer scenario where you design the pilot and its eval suite. Application plan with target roles.</dd></dl></div></details>
+</div>
+</section>
+
+<section>
+  <span class="eyebrow">Portfolio at the end</span>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Project</th><th>Built in</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td><b>P1</b> · RAG with evals, deployed</td><td class="s">A4, A7</td><td>Retrieval, evals, production, cost and latency work</td></tr>
+      <tr><td><b>P2</b> · Agent + your MCP server, eval suite, red-team report</td><td class="s">A5, A6, A8</td><td>Agents, transcript analysis, safety</td></tr>
+      <tr><td><b>P3</b> · Small model with SFT + DPO (+ GRPO) on Hugging Face</td><td class="s">A11–A13</td><td>Fine-tuning, RLHF and DPO, serving</td></tr>
+      <tr class="bar-line"><td><b>Flagship</b> · one deployed product</td><td class="s">A9, A15</td><td>Product judgment, end to end</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--muted)">Each project gets its own public repo, so a recruiter can read it in five minutes. Module work, quizzes and write-ups stay in <a href="https://github.com/cholmess/rl-course/tree/main/ai-engineer">rl-course</a>.</p>
+</section>
+
+<section>
+  <span class="eyebrow">How you're graded</span>
+  <div class="weights"><span><b>25%</b> quiz</span><span><b>50%</b> build: works, tested, evaluated, production habits</span><span><b>25%</b> write-up: predictions, numbers with confidence intervals, trade-offs</span></div>
+  <p style="color:var(--muted)">Same grade bands as the RL course. A− (85+) to advance; below that you get a remedial set.</p>
+</section>
+
+<div class="cols">
+  <div>
+    <h2>What happens to the RL course</h2>
+    <ul>
+      <li><b>M0</b> (A−) counts: setup, rubric and diagnostic carry over. Open weak spots return as review questions in A3 and A10.</li>
+      <li><b>M1 bandits</b> is paused. The baseline idea comes back in A12; contextual bandits can return as an elective for your work problem.</li>
+      <li><b>M2–M18</b> are replaced by A12, the part of RL that matters for applied LLM work.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Hardware and money</h2>
+    <ul>
+      <li>Phases 1–3 run on your Mac and call model APIs. Budget for API credits; evals are the biggest cost, and A2 teaches you to measure it.</li>
+      <li>Phase 4: LoRA SFT and DPO on a ≤1.5B model fit free Colab or Kaggle GPUs. A13 needs a few hours on a rented GPU.</li>
+    </ul>
+  </div>
+</div>
+
+</div>

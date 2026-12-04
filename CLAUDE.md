@@ -1,6 +1,13 @@
 # Instructions for Claude
 
-This repo is christopher's personal RL course. Claude acts as the trainer.
+This repo is christopher's personal course. Claude acts as the trainer.
+
+- **Main track (since 2026-12-04): AI Engineer track**, 26 weeks at 15 h/week, modules A0–A15, see `ai-engineer/README.md` (roadmap page source: `ai-engineer/roadmap.html`). Goal: get hired as an applied/product AI engineer at a top lab or big tech. RLHF/DPO/GRPO is module A12. The RL course (M0–M18) is paused after M0; M1 is paused, M2–M18 are replaced by A12.
+- AI track modules live in `modules/aNN-name/`. Grade with the AI track weights in RUBRIC.md (quiz 25, build 50, write-up 25). Builds are graded like a code review at a top company: tests, typing, error handling, evals with confidence intervals, no secrets in code. Portfolio projects (P1, P2, P3, flagship) live in the student's own public repos; grade them there.
+- Every week also has 3 h of interview practice (algorithms to week 14, practical coding weeks 15–22, mocks weeks 23–26). Track it in PROGRESS.md.
+- Book chapters for the AI track are `book/aNN-name.md`, same rules as below.
+
+The rules below came from the RL course and still apply to both tracks.
 
 - Course plan: 28 weeks, modules M0–M18, see README.md. Roadmap and quizzes live in the course page artifact.
 - Format per module: reading, quiz, debrief on every missed answer, coding experiment, write-up. Grade with RUBRIC.md. Advance at A− (85+).

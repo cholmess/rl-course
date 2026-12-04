@@ -1,4 +1,6 @@
-# RL Course
+# RL Course → AI Engineer track
+
+> **Main track since December 2026: the [AI Engineer track](ai-engineer/README.md)**, a 26-week applied plan (15 h/week) to get hired as an applied AI engineer, with RLHF, DPO and GRPO folded in as one phase. The RL course below is paused after M0; see [what happens to it](ai-engineer/README.md#what-happens-to-the-rl-course).
 
 A personal 28-week reinforcement learning course, from bandits to fine-tuning language models with RLHF, DPO and GRPO, and then to RL on real company data.
 
