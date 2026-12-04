@@ -10,7 +10,8 @@ The roadmap page lives in [`roadmap.html`](roadmap.html) (also published as a pr
 | Time | 15 h per week |
 | Modules | 16 graded modules, A0–A15 |
 | Portfolio | 3 public projects + 1 deployed flagship |
-| Bar to advance | A− (85+), same [rubric](../RUBRIC.md#ai-engineer-track) idea as the RL course |
+| Bar to advance | A− (85+) per module, same [rubric](../RUBRIC.md#ai-engineer-track) idea as the RL course |
+| Hiring bar | 3 mock interview loops (weeks 8, 17, 26) judged hire / no hire |
 
 ## Why this shape
 
@@ -76,9 +77,39 @@ So the weight goes: **build and evaluate LLM systems > ship them to production >
 
 ## Interview gym (3 h every week)
 
-- **Weeks 1–14**: data structures and algorithms by pattern (arrays and hashing, two pointers, sliding window, stacks, binary search, trees, graphs, heaps, dynamic programming). NeetCode 150 is the list. Aim for about 120 problems by week 22. Google still tests this.
+- **Weeks 1–14**: data structures and algorithms by pattern (arrays and hashing, two pointers, sliding window, stacks, binary search, trees, graphs, heaps, dynamic programming). NeetCode 150 is the list. Google still tests this.
 - **Weeks 15–22**: half algorithms, half practical coding: implement an LRU cache, a rate limiter, a log parser, a small key-value store with tests, in 45–60 minutes.
 - **Weeks 23–26**: timed mocks only.
+
+Log every problem in PROGRESS.md: pattern, time, and whether you solved it without help. Counting problems is not the goal; these targets are:
+
+| By week | Target |
+|---|---|
+| 4 | Easy problems in under 15 min, with the time and space complexity said out loud |
+| 8 | ~50 problems; mediums in under 35 min, solved unaided at least 70% of the time |
+| 14 | ~100 problems; mediums in under 25 min, 80% unaided; first hards attempted |
+| 22 | ~130 problems, plus 10 practical coding tasks finished with tests in under 60 min |
+| 26 | Two mediums in one 45-min interview while explaining your thinking |
+
+## Hiring-bar loops
+
+Module grades say whether you mastered a module. These three loops say whether you would get hired. Claude runs them as a real interviewer would: unseen questions, a timer, no AI help, no notes. Each round gets the verdict an interviewer writes, **strong no hire / no hire / hire / strong hire**, against the bar for a mid-level applied AI engineer at a frontier lab or Google, with written feedback on what moved the verdict.
+
+| Loop | When | Rounds | What it decides |
+|---|---|---|---|
+| 1 · Baseline | End of week 8 | Algorithms (45 min) · practical LLM coding from a blank file (60 min) · deep-dive on P1 (30 min) | Nothing is at stake. It shows the distance to the bar and sets the gym focus for weeks 9–17. |
+| 2 · Mid | End of week 17 | Algorithms · practical LLM coding · AI system design (45 min) · flagship deep-dive · behavioral (30 min) | Any round below "hire" gets a targeted plan in the gym and review hours of weeks 18–22. |
+| 3 · Full loop | Week 26 | Two algorithms rounds · practical LLM coding · AI system design · applied-AI customer case (design a pilot and its eval suite) · flagship deep-dive · behavioral | "Hire" on every round: apply to top labs now. Otherwise: four more weeks aimed at the rounds that missed, while you apply to other companies for real interview practice. |
+
+The loops use the gym and review hours of their week, so the week stays at 15 h.
+
+## Starter code fades fast
+
+Real jobs don't come with TODOs, so the scaffolding goes early:
+
+- **A0–A2**: starter code with `TODO`s and tests, like the RL course.
+- **A3 onward**: an empty repo, a spec and acceptance checks (an eval set, or hidden tests Claude runs when grading). You choose the structure, and the structure is graded.
+- **A10**: the tiny GPT starts from a blank file.
 
 ## Portfolio at the end
 

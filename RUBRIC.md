@@ -27,3 +27,7 @@ Modules A0–A15 use the same grade bands with different weights:
 - **25%** write-up: predictions made before running, results with numbers, and the trade-offs you would explain to a hiring manager
 
 A− (85+) to advance, as before.
+
+### Module grade vs hiring bar
+
+An A− means you mastered the module. It does not mean you would pass an interview. That is measured separately by the three hiring-bar loops (weeks 8, 17, 26), judged per round as strong no hire / no hire / hire / strong hire against the bar for a mid-level applied AI engineer at a frontier lab or Google. See [ai-engineer/README.md](ai-engineer/README.md#hiring-bar-loops).
