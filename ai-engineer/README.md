@@ -40,7 +40,7 @@ So the weight goes: **build and evaluate LLM systems > ship them to production >
 |---|---|---|---|
 | A0 | Setup and diagnostic | 1 | Diagnostic on Python, git, HTTP, SQL, algorithms and LLM basics. First API project: a CLI that calls Claude with streaming and logs tokens, latency and cost per call. |
 | A1 | Production Python | 2–3 | Typed FastAPI service around an LLM call: Pydantic models, async, retries with backoff, timeouts, pytest with mocked LLM calls, Docker, GitHub Actions CI. |
-| A2 | LLMs for engineers | 4 | Tokens, context windows, sampling, structured outputs, tool-use protocol, prompt caching, batching, model choice. Experiment: one task on three model sizes, plot the quality / cost / latency trade-off, and measure how temperature changes output variance. |
+| A2 | LLMs for engineers | 4 | Tokens, context windows, sampling, structured outputs, tool-use protocol, prompt caching, batching, model choice. Experiment: one task on three model sizes, plot the quality / cost / latency trade-off, and measure how much outputs vary across repeated calls and effort levels (current models reject `temperature`). |
 
 ### Phase 2 · Build LLM systems (weeks 5–12)
 

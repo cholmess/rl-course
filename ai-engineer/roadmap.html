@@ -195,15 +195,15 @@ a { color: var(--accent); }
 </section>
 
 <section class="phase">
-<div class="phase-head"><h2>1 · Engineering base <span class="pill next">Next</span></h2><span class="weeks">Weeks 1–4 · your Mac</span></div>
+<div class="phase-head"><h2>1 · Engineering base <span class="pill next">In progress</span></h2><span class="weeks">Weeks 1–4 · your Mac</span></div>
 <p style="color:var(--muted)">Python that would pass a code review at a top company, and the LLM API mechanics every later module builds on.</p>
 <div class="mods">
 <details><summary><span class="id">A0</span><div><h3>Setup and diagnostic</h3><span class="tag">Calibrate where you start</span></div><span class="wk">wk 1</span></summary>
 <div class="body"><dl><dt>Diagnostic</dt><dd>Python, git, HTTP and REST, SQL, data structures and algorithms, LLM basics. Decides which refreshers come first. Your RL M0 results carry over.</dd><dt>Build</dt><dd>A CLI that calls Claude with streaming and logs tokens, latency and cost for every call.</dd></dl></div></details>
 <details><summary><span class="id">A1</span><div><h3>Production Python</h3><span class="tag">Typed, tested, containerized</span></div><span class="wk">wk 2–3</span></summary>
 <div class="body"><dl><dt>Read</dt><dd>FastAPI and Pydantic docs; pytest docs on fixtures and mocking; Docker getting-started.</dd><dt>Build</dt><dd>A typed FastAPI service around an LLM call: async, retries with backoff, timeouts, pytest with mocked LLM calls, Docker image, GitHub Actions CI.</dd></dl></div></details>
-<details><summary><span class="id">A2</span><div><h3>LLMs for engineers</h3><span class="tag">Tokens, sampling, structured output, caching</span></div><span class="wk">wk 4</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>Model provider docs on tool use, structured outputs, prompt caching and batching; Chip Huyen, <em>AI Engineering</em> ch. 2.</dd><dt>Experiment</dt><dd>One task on three model sizes: plot the quality / cost / latency trade-off. Then measure how temperature changes output variance.</dd></dl></div></details>
+<details><summary><span class="id">A2</span><div><h3>LLMs for engineers</h3><span class="tag">Tokens, effort, structured output, caching</span></div><span class="wk">wk 4</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Model provider docs on tool use, structured outputs, prompt caching and batching; Chip Huyen, <em>AI Engineering</em> ch. 2.</dd><dt>Experiment</dt><dd>One task on three model sizes: plot the quality / cost / latency trade-off. Then measure how much outputs vary across repeated calls and effort levels (current models reject <code>temperature</code>).</dd></dl></div></details>
 </div>
 </section>
 <section class="phase">
