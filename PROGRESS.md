@@ -6,7 +6,20 @@
 |---|---|---|---|---|---|---|---|
 | A0 Setup and diagnostic | – | – | – | – | – | – | M0 setup and weak spots carry over |
 
-Interview gym: 0 problems solved.
+### Hiring-bar loops
+
+| Loop | Date | Algorithms | Practical coding | System design | Customer case | Deep-dive | Behavioral | Outcome |
+|---|---|---|---|---|---|---|---|---|
+| 1 · Baseline (wk 8) | – | – | – | n/a | n/a | – | n/a | – |
+| 2 · Mid (wk 17) | – | – | – | – | n/a | – | – | – |
+| 3 · Full loop (wk 26) | – | – | – | – | – | – | – | – |
+
+### Interview gym
+
+Problems solved: 0. Next target (week 4): easy problems in under 15 min with complexity said out loud.
+
+| Date | Problem | Pattern | Time | Unaided |
+|---|---|---|---|---|
 
 ## RL course (paused after M0)
 
