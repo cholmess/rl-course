@@ -4,7 +4,7 @@
 
 | Module | Started | Quiz | Build | Write-up | Total | Grade | Notes |
 |---|---|---|---|---|---|---|---|
-| A0 Setup and diagnostic | – | – | – | – | – | – | M0 setup and weak spots carry over |
+| A0 Setup and diagnostic | 2026-12-04 | – | – | – | – | – | Diagnostic on the course page (26 q, 3 review). Build: `modules/a00-setup`. M0 weak spots carry over |
 
 ### Hiring-bar loops
 

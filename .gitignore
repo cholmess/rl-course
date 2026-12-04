@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 runs/
 wandb/
+.env
+*.env
+modules/a00-setup/runs.jsonl
