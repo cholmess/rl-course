@@ -141,12 +141,12 @@ a { color: var(--accent); }
 <div class="wrap">
 
 <header>
-  <span class="eyebrow">Personal curriculum · Draft v1 · Dec 2026</span>
+  <span class="eyebrow">Personal curriculum · Draft v2 · Dec 2026</span>
   <h1>From LLM user to applied AI engineer</h1>
-  <p>A 26-week plan to get hired on the applied and product side of a frontier lab or big tech company: build, evaluate and ship systems on foundation models, then post-train your own small model with SFT, DPO and GRPO. Same rules as the RL course: every module is graded, and you move on at A−.</p>
+  <p>A 28-week plan to get hired on the applied and product side of a frontier lab or big tech company: build, evaluate and ship systems on foundation models, then post-train your own small model with SFT, DPO and GRPO. Same rules as the RL course: every module is graded, and you move on at A−.</p>
   <div class="bellman" aria-label="The rule of the course">ship it → measure it with an eval → explain the number   ← every module ends this way</div>
   <div class="facts">
-    <span><b>26</b> weeks</span>
+    <span><b>28</b> weeks</span>
     <span><b>15 h</b> per week</span>
     <span><b>16</b> graded modules</span>
     <span><b>4</b> portfolio projects</span>
@@ -177,19 +177,19 @@ a { color: var(--accent); }
 <section>
   <span class="eyebrow">Timeline</span>
   <div>
-    <div class="bar" role="img" aria-label="Weeks 1 to 4 engineering base, 5 to 12 LLM systems, 13 to 17 production, 18 to 22 post-training, 23 to 26 get hired">
+    <div class="bar" role="img" aria-label="Weeks 1 to 4 engineering base, 5 to 14 LLM systems and agents, 15 to 19 production, 20 to 24 post-training, 25 to 28 get hired">
       <i style="flex:4;background:var(--s1)"></i>
-      <i style="flex:8;background:var(--s2)"></i>
+      <i style="flex:10;background:var(--s2)"></i>
       <i style="flex:5;background:var(--s3)"></i>
       <i style="flex:5;background:var(--s4)"></i>
       <i style="flex:4;background:var(--fg)"></i>
     </div>
     <div class="bar-legend">
       <span style="--c:var(--s1)">Base · wk 1–4</span>
-      <span style="--c:var(--s2)">LLM systems · wk 5–12</span>
-      <span style="--c:var(--s3)">Production · wk 13–17</span>
-      <span style="--c:var(--s4)">Post-training · wk 18–22</span>
-      <span style="--c:var(--fg)">Get hired · wk 23–26</span>
+      <span style="--c:var(--s2)">LLM systems · wk 5–14</span>
+      <span style="--c:var(--s3)">Production · wk 15–19</span>
+      <span style="--c:var(--s4)">Post-training · wk 20–24</span>
+      <span style="--c:var(--fg)">Get hired · wk 25–28</span>
     </div>
   </div>
 </section>
@@ -207,53 +207,57 @@ a { color: var(--accent); }
 </div>
 </section>
 <section class="phase">
-<div class="phase-head"><h2>2 · Build LLM systems <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 5–12 · the core of the job</span></div>
-<p style="color:var(--muted)">What about 70% of AI engineer postings describe: RAG, agents, tool use and evaluation. Evals come first, so every later change is measured.</p>
+<div class="phase-head"><h2>2 · Build LLM systems and agents <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 5–14 · the core of the job</span></div>
+<p style="color:var(--muted)">What about 70% of AI engineer postings describe: RAG, agents, tool use and evaluation. Evals come first, so every later change is measured. Agents get the production treatment: durable state, human approval, memory and a CI gate.</p>
 <div class="mods">
 <details><summary><span class="id">A3</span><div><h3>Prompting and evals from day one</h3><span class="tag">If you can't measure it, you can't improve it</span></div><span class="wk">wk 5–6</span></summary>
 <div class="body"><dl><dt>Read</dt><dd><em>AI Engineering</em> ch. 3–5; Hamel Husain and Shreya Shankar on evals and error analysis.</dd><dt>Experiment</dt><dd>Label 100 examples for an extraction task. Iterate prompts against that eval with confidence intervals on accuracy (your Bernoulli-variance weak spot, now useful). Calibrate an LLM judge against your labels with Cohen's κ.</dd></dl></div></details>
 <details><summary><span class="id">A4</span><div><h3>RAG and retrieval<span class="proj">P1</span></h3><span class="tag">Hybrid search, reranking, retrieval evals</span></div><span class="wk">wk 7–8</span></summary>
 <div class="body"><dl><dt>Read</dt><dd><em>AI Engineering</em> ch. 6; contextual retrieval and reranking write-ups.</dd><dt>Project</dt><dd><b>P1</b>: question answering over a real public corpus. pgvector, BM25 + dense hybrid, reranker, citations. Recall@k, MRR and faithfulness evals. Ablate chunk size, hybrid vs dense, reranker on and off.</dd></dl></div></details>
-<details><summary><span class="id">A5</span><div><h3>Tool use, agents and MCP<span class="proj">P2</span></h3><span class="tag">The agent loop from scratch, then your own MCP server</span></div><span class="wk">wk 9–10</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>Anthropic, “Building effective agents”; the MCP specification; tool-use docs.</dd><dt>Project</dt><dd><b>P2</b>: an agent that does a real multi-step task through an MCP server you write. Loop by hand first, SDK second. Break-it experiment: rewrite the tool descriptions badly and measure the drop.</dd></dl></div></details>
-<details><summary><span class="id">A6</span><div><h3>Agent evals and transcript analysis<span class="proj">P2</span></h3><span class="tag">Find out why it fails, fix it, prove it</span></div><span class="wk">wk 11–12</span></summary>
-<div class="body"><dl><dt>Experiment</dt><dd>50-task eval set for P2: success rate, tool-call accuracy, turns and cost per task. Read transcripts, build a failure taxonomy, fix the top two failure modes, show before and after with confidence intervals. The suite runs in CI.</dd></dl></div></details>
+<details><summary><span class="id">A5</span><div><h3>Tool use, agents and a raw MCP server<span class="proj">P2</span></h3><span class="tag">The agent loop from scratch, then MCP on the bare protocol</span></div><span class="wk">wk 9–10</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Anthropic, “Building effective agents”; the MCP specification; JSON-RPC 2.0.</dd><dt>Project</dt><dd><b>P2</b>: an agent that does a real multi-step task through an MCP server you write with no SDK: JSON-RPC 2.0 over stdio and HTTP, in front of Postgres, with scoped auth (read-only vs write tokens, per-table permissions) and a test for every refusal. Break-it experiment: rewrite the tool descriptions badly and measure the drop.</dd></dl></div></details>
+<details><summary><span class="id">A6</span><div><h3>Durable agents and human approval<span class="proj">P2</span></h3><span class="tag">Checkpoint, resume, and wait days for a yes</span></div><span class="wk">wk 11</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>LangGraph persistence and interrupts; Temporal concepts (workflows, activities, idempotency).</dd><dt>Build</dt><dd>P2's loop as an explicit state machine (LangGraph, Temporal, or your own on Postgres; no <code>while True</code>) that checkpoints every step and resumes from the exact node. Risky actions pause for approval over Slack or email and resume days later with a full audit trail. Kill it mid-run 20 times: no side effect repeated or skipped.</dd></dl></div></details>
+<details><summary><span class="id">A7</span><div><h3>Memory and multi-agent<span class="proj">P2</span></h3><span class="tag">Remember the right things, hand off typed objects</span></div><span class="wk">wk 12</span></summary>
+<div class="body"><dl><dt>Build</dt><dd>Three-tier memory: scratchpad, compressed episodic summaries, vector recall, with TTL eviction. Measure success and cost per task at different context budgets. Then researcher, coder and reviewer agents that hand off strict Pydantic objects, never raw text. Better than one agent? Measure it.</dd></dl></div></details>
+<details><summary><span class="id">A8</span><div><h3>Agent evals and a trajectory CI gate<span class="proj">P2</span></h3><span class="tag">Find out why it fails, fix it, keep it fixed</span></div><span class="wk">wk 13–14</span></summary>
+<div class="body"><dl><dt>Experiment</dt><dd>50-task eval set for P2: success rate, tool-call accuracy, turns and cost per task. Read transcripts, build a failure taxonomy, fix the top two failure modes, show before and after with confidence intervals.</dd><dt>Build</dt><dd>A GitHub Action that replays ~100 golden trajectories on every PR and blocks the merge when tool-call sequences deviate or success drops beyond its noise band.</dd></dl></div></details>
 </div>
 </section>
 <section class="phase">
-<div class="phase-head"><h2>3 · Production <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 13–17 · cloud</span></div>
+<div class="phase-head"><h2>3 · Production <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 15–19 · cloud</span></div>
 <p style="color:var(--muted)">Deployment at scale is in every applied posting. This is where your projects stop being notebooks.</p>
 <div class="mods">
-<details><summary><span class="id">A7</span><div><h3>Deploy, observe, optimize<span class="proj">P1</span></h3><span class="tag">Latency, cost and reliability you can show on a dashboard</span></div><span class="wk">wk 13–14</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>Chip Huyen, <em>Designing Machine Learning Systems</em> (deployment and monitoring chapters); OpenTelemetry basics.</dd><dt>Experiment</dt><dd>Deploy P1 (Cloud Run or AWS) with Postgres and secrets done right. Tracing, cost and latency dashboard, rate limits and fallbacks. Load test, then cut p95 latency and $/1k requests with streaming, prompt caching and routing to a smaller model.</dd></dl></div></details>
-<details><summary><span class="id">A8</span><div><h3>Safety, security and reliability<span class="proj">P2</span></h3><span class="tag">Prompt injection, tool permissions, red-teaming</span></div><span class="wk">wk 15</span></summary>
-<div class="body"><dl><dt>Experiment</dt><dd>Red-team P2 with 30+ attacks: direct and indirect prompt injection, data exfiltration through tools, unsafe actions. Attack success rate before and after defenses, and what the defenses cost in false positives.</dd></dl></div></details>
-<details><summary><span class="id">A9</span><div><h3>Flagship sprint<span class="proj">Flagship</span></h3><span class="tag">One product you'd show a hiring manager</span></div><span class="wk">wk 16–17</span></summary>
+<details><summary><span class="id">A9</span><div><h3>Deploy, observe, optimize: the routing gateway<span class="proj">P1</span></h3><span class="tag">Cost-aware routing, caching and tracing on every hop</span></div><span class="wk">wk 15–16</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Chip Huyen, <em>Designing Machine Learning Systems</em> (deployment and monitoring chapters); OpenTelemetry basics.</dd><dt>Experiment</dt><dd>Deploy P1 (Cloud Run or AWS) with Postgres and secrets done right. A gateway in front of every model call: a classifier you evaluate routes easy requests to a small model and hard ones to a frontier model, semantic cache, circuit breakers and fallbacks, rate limits, OpenTelemetry spans per hop. Load test; p95 latency and $/1k requests before and after, quality held on your eval.</dd></dl></div></details>
+<details><summary><span class="id">A10</span><div><h3>Safety, security and sandboxing<span class="proj">P2</span></h3><span class="tag">Prompt injection, red-teaming, a sandbox you try to escape</span></div><span class="wk">wk 17</span></summary>
+<div class="body"><dl><dt>Experiment</dt><dd>Red-team P2 with 30+ attacks: direct and indirect prompt injection, data exfiltration through tools, unsafe actions. Attack success rate before and after defenses, and what the defenses cost in false positives.</dd><dt>Build</dt><dd>A sandbox for agent-written code (gVisor or E2B): no network egress, hard CPU, memory and time limits, AST validation before it runs. Then try to escape it.</dd></dl></div></details>
+<details><summary><span class="id">A11</span><div><h3>Flagship sprint<span class="proj">Flagship</span></h3><span class="tag">One product you'd show a hiring manager</span></div><span class="wk">wk 18–19</span></summary>
 <div class="body"><dl><dt>Build</dt><dd>Ideally a real problem from your job. Deployed URL, evals in CI, observability dashboard, a README readable in 5 minutes, a 2-minute demo video and a one-page design doc. Graded like a code review at a top company.</dd></dl></div></details>
 </div>
 </section>
 <section class="phase">
-<div class="phase-head"><h2>4 · Models and post-training <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 18–22 · Colab, Kaggle, rented GPU</span></div>
+<div class="phase-head"><h2>4 · Models and post-training <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 20–24 · Colab, Kaggle, rented GPU</span></div>
 <p style="color:var(--muted)">Where RLHF, DPO and GRPO live now. Few applicants can say they post-trained and served their own model; this phase is what makes you stand out.</p>
 <div class="mods">
-<details><summary><span class="id">A10</span><div><h3>PyTorch and transformers for engineers</h3><span class="tag">Training loops done right, a tiny GPT</span></div><span class="wk">wk 18</span></summary>
+<details><summary><span class="id">A12</span><div><h3>PyTorch and transformers for engineers</h3><span class="tag">Training loops done right, a tiny GPT</span></div><span class="wk">wk 20</span></summary>
 <div class="body"><dl><dt>Read</dt><dd>Andrej Karpathy, <em>Neural Networks: Zero to Hero</em> (the GPT lecture).</dd><dt>Experiment</dt><dd>Train a tiny GPT on your Mac (MPS). Overfit one batch first, read the loss curves. Fixes your M0 weak spot on <code>zero_grad</code> / <code>backward</code> / <code>step</code>.</dd></dl></div></details>
-<details><summary><span class="id">A11</span><div><h3>Fine-tuning: SFT and LoRA<span class="proj">P3</span></h3><span class="tag">When to fine-tune, and how to tell if it helped</span></div><span class="wk">wk 19</span></summary>
+<details><summary><span class="id">A13</span><div><h3>Fine-tuning: SFT and LoRA<span class="proj">P3</span></h3><span class="tag">When to fine-tune, and how to tell if it helped</span></div><span class="wk">wk 21</span></summary>
 <div class="body"><dl><dt>Read</dt><dd>Hugging Face TRL and PEFT docs; <em>AI Engineering</em> ch. 7.</dd><dt>Experiment</dt><dd>LoRA SFT of a ≈0.5–1.5B open model on your A3 task. Compare with prompting a frontier model on the same eval: quality, latency, cost.</dd></dl></div></details>
-<details><summary><span class="id">A12</span><div><h3>Preference tuning: RLHF, DPO, GRPO<span class="proj rl">P3</span></h3><span class="tag">The RL you need, applied to language models</span></div><span class="wk">wk 20–21</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>InstructGPT (Ouyang et al. 2022), DPO (Rafailov et al. 2023), DeepSeekMath / GRPO (Shao et al. 2024). Policy gradient with a baseline, Bradley–Terry reward models, the KL penalty, reward hacking.</dd><dt>Project</dt><dd><b>P3</b>: DPO on your A11 model with preference pairs judged by your A3 judge. Win rate vs SFT, β ablation, check for length bias. Stretch: GRPO with a verifiable reward (math answers or valid JSON). Publish the model and a model card on Hugging Face.</dd></dl></div></details>
-<details><summary><span class="id">A13</span><div><h3>Inference and serving<span class="proj">P3</span></h3><span class="tag">vLLM, batching, quantization, self-host vs API</span></div><span class="wk">wk 22</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>vLLM / PagedAttention (Kwon et al. 2023).</dd><dt>Experiment</dt><dd>Serve P3 with vLLM on a rented GPU for a few hours. Tokens/s and p95 latency vs batch size and quantization. Cost per 1M tokens self-hosted vs API.</dd></dl></div></details>
+<details><summary><span class="id">A14</span><div><h3>Preference tuning: RLHF, DPO, GRPO<span class="proj rl">P3</span></h3><span class="tag">The RL you need, applied to language models</span></div><span class="wk">wk 22–23</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>InstructGPT (Ouyang et al. 2022), DPO (Rafailov et al. 2023), DeepSeekMath / GRPO (Shao et al. 2024). Policy gradient with a baseline, Bradley–Terry reward models, the KL penalty, reward hacking.</dd><dt>Project</dt><dd><b>P3</b>: DPO on your A13 model with preference pairs judged by your A3 judge. Win rate vs SFT, β ablation, check for length bias. Stretch: GRPO with a verifiable reward (math answers or valid JSON). Publish the model and a model card on Hugging Face.</dd></dl></div></details>
+<details><summary><span class="id">A15</span><div><h3>Inference and serving<span class="proj">P3</span></h3><span class="tag">vLLM, batching, quantization, self-host vs API</span></div><span class="wk">wk 24</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>vLLM / PagedAttention (Kwon et al. 2023).</dd><dt>Experiment</dt><dd>Serve P3 with vLLM on a rented GPU for a few hours. Tokens/s and p95 latency vs batch size and quantization. Cost per 1M tokens self-hosted vs API. Plug it into your A9 gateway as one more route.</dd></dl></div></details>
 </div>
 </section>
 <section class="phase">
-<div class="phase-head"><h2>5 · Get hired <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 23–26</span></div>
+<div class="phase-head"><h2>5 · Get hired <span class="pill planned">Planned</span></h2><span class="weeks">Weeks 25–28</span></div>
 <p style="color:var(--muted)">Turn the work into offers: system design, a polished portfolio and rehearsed interviews.</p>
 <div class="mods">
-<details><summary><span class="id">A14</span><div><h3>AI system design</h3><span class="tag">Classic design plus LLM systems</span></div><span class="wk">wk 23–24</span></summary>
-<div class="body"><dl><dt>Read</dt><dd>Kleppmann, <em>Designing Data-Intensive Applications</em> (selected chapters); Alex Xu, <em>System Design Interview</em>.</dd><dt>Practice</dt><dd>Six written designs graded (a support agent, enterprise RAG over 10M docs, an eval platform, an LLM gateway, and two classic ones), plus two mock interviews with Claude.</dd></dl></div></details>
-<details><summary><span class="id">A15</span><div><h3>Portfolio and interview loop<span class="proj">Flagship</span></h3><span class="tag">Applications that get answers</span></div><span class="wk">wk 25–26</span></summary>
-<div class="body"><dl><dt>Practice</dt><dd>Polish the flagship, two posts with real numbers, resume, STAR stories, “why this company”. Timed mock coding, and a mock applied-AI case: a customer scenario where you design the pilot and its eval suite. Application plan with target roles.</dd></dl></div></details>
+<details><summary><span class="id">A16</span><div><h3>AI system design</h3><span class="tag">Classic design plus LLM systems</span></div><span class="wk">wk 25–26</span></summary>
+<div class="body"><dl><dt>Read</dt><dd>Kleppmann, <em>Designing Data-Intensive Applications</em> (selected chapters); Alex Xu, <em>System Design Interview</em>.</dd><dt>Practice</dt><dd>Six written designs graded (a support agent, enterprise RAG over 10M docs, an eval platform, an LLM gateway, a durable agent platform with approvals, and a classic one), plus two mock interviews with Claude.</dd></dl></div></details>
+<details><summary><span class="id">A17</span><div><h3>Portfolio and interview loop<span class="proj">Flagship</span></h3><span class="tag">Applications that get answers</span></div><span class="wk">wk 27–28</span></summary>
+<div class="body"><dl><dt>Practice</dt><dd>Polish the flagship, a teardown of each project with diagrams and real numbers, resume, STAR stories, “why this company”. Timed mock coding, and a mock applied-AI case: a customer scenario where you design the pilot and its eval suite. Application plan with target roles.</dd></dl></div></details>
 </div>
 </section>
 
@@ -264,8 +268,8 @@ a { color: var(--accent); }
     <thead><tr><th>Loop</th><th>When</th><th>Rounds</th><th>What it decides</th></tr></thead>
     <tbody>
       <tr><td><b>1 · Baseline</b></td><td class="s">wk 8</td><td>Algorithms 45 min · practical LLM coding from a blank file 60 min · P1 deep-dive 30 min</td><td>Nothing at stake. Shows the distance to the bar and sets the gym focus.</td></tr>
-      <tr><td><b>2 · Mid</b></td><td class="s">wk 17</td><td>Algorithms · practical LLM coding · AI system design · flagship deep-dive · behavioral</td><td>Any round below hire gets a targeted plan for weeks 18–22.</td></tr>
-      <tr class="bar-line"><td><b>3 · Full loop</b></td><td class="s">wk 26</td><td>Two algorithms rounds · practical LLM coding · AI system design · applied-AI customer case · flagship deep-dive · behavioral</td><td>Hire on every round: apply to top labs. Otherwise four more weeks on the rounds that missed, while you apply elsewhere for practice.</td></tr>
+      <tr><td><b>2 · Mid</b></td><td class="s">wk 19</td><td>Algorithms · practical LLM coding · AI system design · flagship deep-dive · behavioral</td><td>Any round below hire gets a targeted plan for weeks 20–24.</td></tr>
+      <tr class="bar-line"><td><b>3 · Full loop</b></td><td class="s">wk 28</td><td>Two algorithms rounds · practical LLM coding · AI system design · applied-AI customer case · flagship deep-dive · behavioral</td><td>Hire on every round: apply to top labs. Otherwise four more weeks on the rounds that missed, while you apply elsewhere for practice.</td></tr>
     </tbody>
   </table></div>
   <div class="table-scroll"><table>
@@ -274,8 +278,8 @@ a { color: var(--accent); }
       <tr><td class="s">wk 4</td><td>Easy problems under 15 min, complexity said out loud</td></tr>
       <tr><td class="s">wk 8</td><td>~50 problems; mediums under 35 min, 70% unaided</td></tr>
       <tr><td class="s">wk 14</td><td>~100 problems; mediums under 25 min, 80% unaided; first hards</td></tr>
-      <tr><td class="s">wk 22</td><td>~130 problems + 10 practical coding tasks with tests under 60 min</td></tr>
-      <tr><td class="s">wk 26</td><td>Two mediums in one 45-min interview, thinking out loud</td></tr>
+      <tr><td class="s">wk 24</td><td>~130 problems + 10 practical coding tasks with tests under 60 min</td></tr>
+      <tr><td class="s">wk 28</td><td>Two mediums in one 45-min interview, thinking out loud</td></tr>
     </tbody>
   </table></div>
   <p style="color:var(--muted)">Starter code fades fast: A0–A2 come with TODOs and tests; from A3 on you get an empty repo, a spec and acceptance checks, and your structure is graded too.</p>
@@ -286,10 +290,10 @@ a { color: var(--accent); }
   <div class="table-scroll"><table>
     <thead><tr><th>Project</th><th>Built in</th><th>What it proves</th></tr></thead>
     <tbody>
-      <tr><td><b>P1</b> · RAG with evals, deployed</td><td class="s">A4, A7</td><td>Retrieval, evals, production, cost and latency work</td></tr>
-      <tr><td><b>P2</b> · Agent + your MCP server, eval suite, red-team report</td><td class="s">A5, A6, A8</td><td>Agents, transcript analysis, safety</td></tr>
-      <tr><td><b>P3</b> · Small model with SFT + DPO (+ GRPO) on Hugging Face</td><td class="s">A11–A13</td><td>Fine-tuning, RLHF and DPO, serving</td></tr>
-      <tr class="bar-line"><td><b>Flagship</b> · one deployed product</td><td class="s">A9, A15</td><td>Product judgment, end to end</td></tr>
+      <tr><td><b>P1</b> · RAG with evals, deployed</td><td class="s">A4, A9</td><td>Retrieval, evals, production, cost and latency work</td></tr>
+      <tr><td><b>P2</b> · Durable agent: raw MCP server, approvals, memory, multi-agent, trajectory CI gate, sandbox, red-team report</td><td class="s">A5–A8, A10</td><td>Agents in production, evals, safety</td></tr>
+      <tr><td><b>P3</b> · Small model with SFT + DPO (+ GRPO) on Hugging Face</td><td class="s">A13–A15</td><td>Fine-tuning, RLHF and DPO, serving</td></tr>
+      <tr class="bar-line"><td><b>Flagship</b> · one deployed product</td><td class="s">A11, A17</td><td>Product judgment, end to end</td></tr>
     </tbody>
   </table></div>
   <p style="color:var(--muted)">Each project gets its own public repo, so a recruiter can read it in five minutes. Module work, quizzes and write-ups stay in <a href="https://github.com/cholmess/rl-course/tree/main/ai-engineer">rl-course</a>.</p>
@@ -305,16 +309,16 @@ a { color: var(--accent); }
   <div>
     <h2>What happens to the RL course</h2>
     <ul>
-      <li><b>M0</b> (A−) counts: setup, rubric and diagnostic carry over. Open weak spots return as review questions in A3 and A10.</li>
-      <li><b>M1 bandits</b> is paused. The baseline idea comes back in A12; contextual bandits can return as an elective for your work problem.</li>
-      <li><b>M2–M18</b> are replaced by A12, the part of RL that matters for applied LLM work.</li>
+      <li><b>M0</b> (A−) counts: setup, rubric and diagnostic carry over. Open weak spots return as review questions in A3 and A12.</li>
+      <li><b>M1 bandits</b> is paused. The baseline idea comes back in A14; contextual bandits can return as an elective for your work problem.</li>
+      <li><b>M2–M18</b> are replaced by A14, the part of RL that matters for applied LLM work.</li>
     </ul>
   </div>
   <div>
     <h2>Hardware and money</h2>
     <ul>
       <li>Phases 1–3 run on your Mac and call model APIs. Budget for API credits; evals are the biggest cost, and A2 teaches you to measure it.</li>
-      <li>Phase 4: LoRA SFT and DPO on a ≤1.5B model fit free Colab or Kaggle GPUs. A13 needs a few hours on a rented GPU.</li>
+      <li>Phase 4: LoRA SFT and DPO on a ≤1.5B model fit free Colab or Kaggle GPUs. A15 needs a few hours on a rented GPU.</li>
     </ul>
   </div>
 </div>

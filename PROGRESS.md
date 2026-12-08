@@ -11,8 +11,8 @@
 | Loop | Date | Algorithms | Practical coding | System design | Customer case | Deep-dive | Behavioral | Outcome |
 |---|---|---|---|---|---|---|---|---|
 | 1 · Baseline (wk 8) | – | – | – | n/a | n/a | – | n/a | – |
-| 2 · Mid (wk 17) | – | – | – | – | n/a | – | – | – |
-| 3 · Full loop (wk 26) | – | – | – | – | – | – | – | – |
+| 2 · Mid (wk 19) | – | – | – | – | n/a | – | – | – |
+| 3 · Full loop (wk 28) | – | – | – | – | – | – | – | – |
 
 ### Interview gym
 
