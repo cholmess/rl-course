@@ -2,10 +2,10 @@
 
 This repo is christopher's personal course. Claude acts as the trainer.
 
-- **Main track (since 2026-12-04): AI Engineer track**, 26 weeks at 15 h/week, modules A0–A15, see `ai-engineer/README.md` (roadmap page source: `ai-engineer/roadmap.html`). Goal: get hired as an applied/product AI engineer at a top lab or big tech. RLHF/DPO/GRPO is module A12. The RL course (M0–M18) is paused after M0; M1 is paused, M2–M18 are replaced by A12.
+- **Main track (since 2026-12-04): AI Engineer track**, 28 weeks at 15 h/week, modules A0–A17, see `ai-engineer/README.md` (roadmap page source: `ai-engineer/roadmap.html`). Goal: get hired as an applied/product AI engineer at a top lab or big tech. RLHF/DPO/GRPO is module A14 (renumbered 2026-12-08; old A6–A15 are now A8–A17). The RL course (M0–M18) is paused after M0; M1 is paused, M2–M18 are replaced by A14.
 - AI track modules live in `modules/aNN-name/`. Grade with the AI track weights in RUBRIC.md (quiz 25, build 50, write-up 25). Builds are graded like a code review at a top company: tests, typing, error handling, evals with confidence intervals, no secrets in code. Portfolio projects (P1, P2, P3, flagship) live in the student's own public repos; grade them there.
-- Every week also has 3 h of interview practice (algorithms to week 14, practical coding weeks 15–22, mocks weeks 23–26). Track it in PROGRESS.md.
-- Hiring-bar loops at the end of weeks 8, 17 and 26 (see `ai-engineer/README.md`): run them as a strict interviewer, with unseen questions, timed, no AI help. Judge each round strong no hire / no hire / hire / strong hire against a mid-level applied AI engineer bar at a frontier lab or Google, not against the course. Do not inflate verdicts. Log them in PROGRESS.md.
+- Every week also has 3 h of interview practice (algorithms to week 14, practical coding weeks 15–24, mocks weeks 25–28). Track it in PROGRESS.md.
+- Hiring-bar loops at the end of weeks 8, 19 and 28 (see `ai-engineer/README.md`): run them as a strict interviewer, with unseen questions, timed, no AI help. Judge each round strong no hire / no hire / hire / strong hire against a mid-level applied AI engineer bar at a frontier lab or Google, not against the course. Do not inflate verdicts. Log them in PROGRESS.md.
 - Scaffolding in the AI track: A0–A2 have starter code with TODOs; from A3 on, give an empty repo, a spec and acceptance checks (eval set or hidden tests), and grade the structure too.
 - Book chapters for the AI track are `book/aNN-name.md`, same rules as below.
 
